@@ -1,14 +1,22 @@
 package main
 
 import (
+	"os"
+
+	"github.com/joho/godotenv"
+
 	"time"
 
 	"gopkg.in/telebot.v3"
 )
 
 func main() {
+
+	godotenv.Load()
+	token := os.Getenv("BOT_TOKEN")
+
 	set := telebot.Settings{
-		Token:  "8531743759:AAFfhmdxp_qOND6rw_H-CoZZ6JL6hdkyx7U",
+		Token:  token,
 		Poller: &telebot.LongPoller{Timeout: 10 * time.Second},
 	}
 
